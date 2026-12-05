@@ -57,6 +57,52 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
   <p>утоляешь мне ты.</p>
 </div>
 
+<style>
+.quiz{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:radial-gradient(80% 60% at 50% 45%,rgba(40,24,32,.55),rgba(12,9,10,0));transition:opacity .9s ease}
+.quiz.gone{opacity:0;pointer-events:none}
+.q-card{width:100%;max-width:420px;text-align:center}
+.q-title{margin:0 0 24px;font-style:italic;font-weight:500;font-size:clamp(25px,6.4vw,34px);line-height:1.2;text-wrap:balance;text-shadow:0 0 22px rgba(232,196,214,.3)}
+.q-opts{display:grid;gap:11px}
+.q-opts button{min-height:52px;border-radius:999px;border:1px solid rgba(242,228,221,.28);background:rgba(255,255,255,.03);color:var(--ink);font:italic 400 22px/1 "Cormorant Garamond",Georgia,serif;cursor:pointer;transition:background .3s,border-color .3s,box-shadow .4s;-webkit-tap-highlight-color:transparent}
+.q-opts button:hover{border-color:rgba(215,185,214,.6);background:rgba(215,185,214,.06)}
+.q-opts button:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+.q-opts button.fall{animation:fall 1.15s cubic-bezier(.45,0,.85,.55) forwards;pointer-events:none}
+.q-opts button.ok{border-color:var(--lilac);background:rgba(215,185,214,.18);box-shadow:0 0 34px rgba(215,185,214,.4)}
+@keyframes fall{0%{transform:none}14%{transform:translateY(-7px) rotate(var(--r))}100%{transform:translateY(105vh) rotate(calc(var(--r)*7));opacity:0}}
+.q-note{min-height:1.5em;margin:18px 0 0;font-style:italic;font-size:18px;color:#b9a3a8}
+</style>
+<div class="quiz" id="quiz" role="dialog" aria-labelledby="qt">
+  <div class="q-card">
+    <p class="q-title" id="qt">Название цветов на твоей аватарке в инсте?</p>
+    <div class="q-opts">
+      <button type="button">Розы</button>
+      <button type="button">Тюльпаны</button>
+      <button type="button">Орхидеи</button>
+      <button type="button">Пионы</button>
+      <button type="button" data-ok>Георгины</button>
+    </div>
+    <p class="q-note" id="qn" aria-live="polite"></p>
+  </div>
+</div>
+<script>
+{
+const quiz=document.getElementById('quiz'),qn=document.getElementById('qn');
+let done=false;
+quiz.querySelectorAll('.q-opts button').forEach(b=>b.addEventListener('click',()=>{
+  if(done)return;
+  if(b.hasAttribute('data-ok')){
+    done=true;b.classList.add('ok');qn.textContent='Да ✿';
+    setTimeout(()=>{quiz.classList.add('gone');window.__startBouquet&&window.__startBouquet();},700);
+    setTimeout(()=>quiz.remove(),1700);
+  }else{
+    b.style.setProperty('--r',(Math.random()<.5?-1:1)*(6+Math.random()*8)+'deg');
+    b.classList.add('fall');qn.textContent='Мимо… попробуй ещё раз';
+    b.addEventListener('animationend',()=>{b.style.visibility='hidden';},{once:true});
+  }
+}));
+}
+</script>
+
 <script>
 {
 'use strict';
@@ -175,7 +221,7 @@ vec2 push2(vec2 scr){
     if(i>=u_trn)break;
     float tt=u_tt[i];vec4 tr=u_tr[i];vec2 d=scr-tr.xy;
     float w=exp(-dot(d,d)/(RR*RR)),f=exp(-4.*tt)*sin(tt*7.);
-    if(tr.z>999.)dsp+=normalize(d+vec2(.01,0.))*tr.w*w*f*1.6;else dsp+=tr.zw*w*f*1.3;
+    if(tr.z>999.)dsp+=normalize(d+vec2(.01,0.))*tr.w*w*f*.7;else dsp+=tr.zw*w*f*.42;
   }
   return dsp;
 }
@@ -243,7 +289,7 @@ void main(){
     dep=u_pass<.5?-(p.z-u_tm.w)/430.:-p.z/430.;
     vec2 dsp=push2(scr);
     scr+=dsp;
-    if(length(dsp)>2.5&&h1(sd*13.+floor(t*12.))<.6)idx=96.+floor(h1(sd*7.+floor(t*12.))*31.99);
+    if(length(dsp)>7.&&h1(sd*13.+floor(t*12.))<.35)idx=96.+floor(h1(sd*7.+floor(t*12.))*31.99);
     float ip=clamp((u_tm.y-a_ext.y)/1.8,0.,1.);
     if(ip<1.){
       float e=1.-pow(1.-ip,3.),an=sd*18.85;
@@ -653,7 +699,7 @@ function main(){
     const now=performance.now();
     if(now-lastTap.t<320&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40){if(zT>1.05)resetZoom();else zoomAt(e.clientX,e.clientY,2.6);lastTap.t=0;}
     else lastTap={t:now,x:e.clientX,y:e.clientY};
-    down=true;TR.unshift({x:e.clientX,y:e.clientY,vx:1000,vy:22,t:now});if(TR.length>24)TR.length=24;
+    down=true;TR.unshift({x:e.clientX,y:e.clientY,vx:1000,vy:8,t:now});if(TR.length>24)TR.length=24;
     lx=e.clientX;ly=e.clientY;lt=now;sx0=lx;sy0=ly;st0=now;cv.style.cursor='grabbing';});
   cv.addEventListener('pointermove',e=>{
     const x=e.clientX,y=e.clientY,now=performance.now();
@@ -668,11 +714,11 @@ function main(){
     if(lx!==null&&now-lt<120){
       const dx=x-lx,dy=y-ly,gain=down?1:.45;
       FLW.forEach((f,g)=>{const c=scrOf(f.x,f.y,f.z),d=Math.hypot(x-c[0],y-c[1]),Rr=f.r*k*zm*1.7;
-        if(d<Rr){const w=1-d/Rr;swv[g]+=dx*.0065*w*gain;ndv[g]+=dy*.005*w*gain;}});
-      for(let g=0;g<8;g++){swv[g]=Math.max(-1.4,Math.min(1.4,swv[g]+dx*.0011*gain));ndv[g]=Math.max(-1.2,Math.min(1.2,ndv[g]));}
+        if(d<Rr){const w=1-d/Rr;swv[g]+=dx*.0035*w*gain;ndv[g]+=dy*.0026*w*gain;}});
+      for(let g=0;g<8;g++){swv[g]=Math.max(-1.4,Math.min(1.4,swv[g]+dx*.0006*gain));ndv[g]=Math.max(-1.2,Math.min(1.2,ndv[g]));}
     }
     if(now-st0>38&&(down||e.pointerType==='mouse')){
-      const dt=Math.max(8,now-st0);let vx=(x-sx0)/dt*16,vy=(y-sy0)/dt*16;const m=Math.hypot(vx,vy),cap=down?50:22;
+      const dt=Math.max(8,now-st0);let vx=(x-sx0)/dt*16,vy=(y-sy0)/dt*16;const m=Math.hypot(vx,vy),cap=down?16:10;
       if(m>cap){vx*=cap/m;vy*=cap/m;}
       if(m>.3){TR.unshift({x,y,vx,vy,t:now});if(TR.length>24)TR.length=24;}
       sx0=x;sy0=y;st0=now;
@@ -686,7 +732,8 @@ function main(){
   cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!down){lx=null;hovTx=0;hovTy=0;}});
 
   /* ---------- кадр ---------- */
-  const t0=performance.now();let lastT=t0,introOn=!reduce;
+  const t0=performance.now();let lastT=t0,introOn=!reduce,started=false,tStart=0;
+  window.__startBouquet=()=>{if(!started){started=true;tStart=(performance.now()-t0)/1000;}};
   const L=nrm([-.5,-.65,.75]);
   function setGlyphAttribs(){
     gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);I.div(0,0);
@@ -721,8 +768,8 @@ function main(){
     if(gl.isContextLost()){requestAnimationFrame(frame);return;}
     const t=(now-t0)/1000,dt=Math.min(.05,(now-lastT)/1000)||.016;lastT=now;
     const zk=1-Math.exp(-dt*12);zm+=(zT-zm)*zk;zx+=(zxT-zx)*zk;zy+=(zyT-zy)*zk;
-    const introT=introOn?t:1e4;
-    if(introOn&&t>6.5)introOn=false;
+    const introT=!started?0:(introOn?t-tStart:1e4);
+    if(started&&introOn&&t-tStart>6.5)introOn=false;
     const wn=windAt(t),gust=Math.max(0,wn)*.6+Math.max(0,Math.sin(t*.19))*.4;
     windOff=(windOff+wn*dt*3)%1000;
     const wA=reduce?.01:.03;

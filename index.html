@@ -30,10 +30,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 .poem .c{display:inline-block;opacity:0;transition:opacity .5s ease,filter .9s ease,transform .9s ease;filter:blur(4px);transform:translateY(4px)}
 .poem .c.on{opacity:1;filter:none;transform:none}
 .poem .c.s{color:var(--lilac)}
-.poem.done p{animation:breathe 6s ease-in-out infinite}
-@keyframes breathe{50%{text-shadow:0 0 26px rgba(232,196,214,.5)}}
-.hint{position:fixed;top:max(12px,2vh);left:0;right:0;text-align:center;font-size:15px;font-style:italic;color:#b9a3a8;opacity:0;transition:opacity 1.2s;pointer-events:none}
-.hint.on{opacity:.75}
+.hint{position:fixed;top:max(16px,2.4vh);left:0;right:0;text-align:center;font-size:17px;font-style:italic;color:#c9b4b9;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.hint.on{opacity:.9}
 .nogl{position:fixed;top:30%;left:0;right:0;text-align:center;font-style:italic;color:#b9a3a8;padding:0 24px}
 .poem{transition:opacity .6s ease}
 .poem.zoomed{opacity:.12}
@@ -41,9 +39,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 .zr:focus-visible{outline:2px solid var(--lilac);outline-offset:2px}
 .zr[hidden]{display:none}
 @media (min-width:760px) and (min-aspect-ratio:11/10){
-  .poem{left:auto;right:0;top:0;bottom:auto;width:42vw;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:max(64px,13vh) 5vw 48px 2vw;background:radial-gradient(60% 70% at 40% 52%,rgba(12,9,10,.72),rgba(12,9,10,0))}
-  .poem p{font-size:clamp(24px,2.4vw,36px)}
-  .hint{width:60vw;top:auto;bottom:3vh}
+  .poem{left:auto;right:0;top:0;bottom:0;width:44vw;display:flex;flex-direction:column;justify-content:center;text-align:left;padding:48px 3vw 12vh 2vw;background:radial-gradient(60% 70% at 40% 46%,rgba(12,9,10,.72),rgba(12,9,10,0))}
+  .poem p{font-size:clamp(26px,2.5vw,38px)}
+  .hint{width:58vw;top:auto;bottom:4vh}
 }
 </style>
 <div class="hint" id="hint">проведи по цветам</div>
@@ -51,20 +49,23 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 <div class="nogl" id="nogl" hidden>Этот браузер не умеет рисовать объёмную графику (WebGL). Открой страницу в Chrome или Safari.</div>
 <div class="poem" id="poem">
   <p>Если собрать весь мир</p>
-  <p>и выжать сок его красоты —</p>
+  <p>и выжать сок его красоты&nbsp;—</p>
   <p>не утолит мне жажду,</p>
   <p>как при виде тебя</p>
   <p>утоляешь мне ты.</p>
 </div>
 
 <style>
-.quiz{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:radial-gradient(80% 60% at 50% 45%,rgba(40,24,32,.55),rgba(12,9,10,0));transition:opacity .9s ease}
+.quiz{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;transition:opacity .9s ease}
 .quiz.gone{opacity:0;pointer-events:none}
-.q-card{width:100%;max-width:420px;text-align:center}
-.q-title{margin:0 0 24px;font-style:italic;font-weight:500;font-size:clamp(25px,6.4vw,34px);line-height:1.2;text-wrap:balance;text-shadow:0 0 22px rgba(232,196,214,.3)}
-.q-opts{display:grid;gap:11px}
-.q-opts button{min-height:52px;border-radius:999px;border:1px solid rgba(242,228,221,.28);background:rgba(255,255,255,.03);color:var(--ink);font:italic 400 22px/1 "Cormorant Garamond",Georgia,serif;cursor:pointer;transition:background .3s,border-color .3s,box-shadow .4s;-webkit-tap-highlight-color:transparent}
-.q-opts button:hover{border-color:rgba(215,185,214,.6);background:rgba(215,185,214,.06)}
+.q-card{width:100%;max-width:380px;text-align:center;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.q-mark{display:block;margin:0 auto 20px;width:56px;height:56px;color:var(--lilac);opacity:.85}
+.q-title{margin:0 0 28px;font-style:italic;font-weight:500;font-size:clamp(26px,7vw,34px);line-height:1.2;text-wrap:balance}
+.q-opts{display:grid;gap:8px}
+.q-opts button{min-height:52px;border-radius:14px;border:1px solid rgba(242,228,221,.14);background:rgba(242,228,221,.035);color:var(--ink);font:italic 400 22px/1 "Cormorant Garamond",Georgia,serif;cursor:pointer;transition:background-color .25s,border-color .25s,box-shadow .4s,transform .15s;-webkit-tap-highlight-color:transparent}
+.q-opts button:hover{border-color:rgba(215,185,214,.45);background:rgba(215,185,214,.07)}
+.q-opts button:active{transform:scale(.98)}
 .q-opts button:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
 .q-opts button.fall{animation:fall 1.15s cubic-bezier(.45,0,.85,.55) forwards;pointer-events:none}
 .q-opts button.ok{border-color:var(--lilac);background:rgba(215,185,214,.18);box-shadow:0 0 34px rgba(215,185,214,.4)}
@@ -73,6 +74,12 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 </style>
 <div class="quiz" id="quiz" role="dialog" aria-labelledby="qt">
   <div class="q-card">
+    <svg class="q-mark" viewBox="-30 -30 60 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".7">
+      <defs><path id="pa" d="M0-4C3-9 3.2-17 0-26C-3.2-17-3-9 0-4Z"/><path id="pb" d="M0-3C2-7 2.2-12 0-17C-2.2-12-2-7 0-3Z"/></defs>
+      <g opacity=".7"><use href="#pa"/><use href="#pa" transform="rotate(30)"/><use href="#pa" transform="rotate(60)"/><use href="#pa" transform="rotate(90)"/><use href="#pa" transform="rotate(120)"/><use href="#pa" transform="rotate(150)"/><use href="#pa" transform="rotate(180)"/><use href="#pa" transform="rotate(210)"/><use href="#pa" transform="rotate(240)"/><use href="#pa" transform="rotate(270)"/><use href="#pa" transform="rotate(300)"/><use href="#pa" transform="rotate(330)"/></g>
+      <g transform="rotate(15)"><use href="#pb"/><use href="#pb" transform="rotate(45)"/><use href="#pb" transform="rotate(90)"/><use href="#pb" transform="rotate(135)"/><use href="#pb" transform="rotate(180)"/><use href="#pb" transform="rotate(225)"/><use href="#pb" transform="rotate(270)"/><use href="#pb" transform="rotate(315)"/></g>
+      <circle r="3" fill="currentColor" stroke="none" opacity=".8"/>
+    </svg>
     <p class="q-title" id="qt">Название цветов на твоей аватарке в инсте?</p>
     <div class="q-opts">
       <button type="button">Розы</button>
@@ -114,11 +121,15 @@ const pick=a=>a[(Math.random()*a.length)|0];
 /* ---------- стих: буквы мерцают символами и проявляются ---------- */
 const POEM_GLYPHS=[...'ΨΩΣπλжщф§¤※✦✧☆∞≈✿❀@#&%ЖΦξ'];
 let poemStarted=false,touched=false;
-const spans=[...poemEl.querySelectorAll('p')].map(p=>{const txt=p.textContent;p.textContent='';return [...txt].map(ch=>{const s=document.createElement('span');s.className='c';s.dataset.ch=ch;s.textContent=ch===' '?' ':ch;p.appendChild(s);return s;});});
+// буквы слова лежат в неразрывной обёртке: строка переносится только между словами
+const spans=[...poemEl.querySelectorAll('p')].map(p=>{const words=p.textContent.split(' ');p.textContent='';const out=[];
+  const mk=(ch,par)=>{const s=document.createElement('span');s.className='c';s.dataset.ch=ch;s.textContent=ch.trim()?ch:' ';par.appendChild(s);out.push(s);};
+  words.forEach((wd,wi)=>{if(wi)mk(' ',p);const w=document.createElement('span');w.style.whiteSpace='nowrap';p.appendChild(w);[...wd].forEach(ch=>mk(ch,w));});
+  return out;});
 function startPoem(){
   if(poemStarted) return; poemStarted=true; let delay=0;
   spans.forEach(row=>{row.forEach((s,ci)=>{const ch=s.dataset.ch,at=delay+ci*42;
-    if(ch===' '||reduce){setTimeout(()=>s.classList.add('on'),at);return;}
+    if(!ch.trim()||reduce){setTimeout(()=>s.classList.add('on'),at);return;}
     setTimeout(()=>{s.classList.add('on','s');let n=0;const iv=setInterval(()=>{s.textContent=pick(POEM_GLYPHS);if(++n>5){clearInterval(iv);s.textContent=ch;s.classList.remove('s');}},60);},at);
   });delay+=row.length*42+480;});
   setTimeout(()=>poemEl.classList.add('done'),delay+800);
@@ -243,7 +254,7 @@ void main(){
     float u=fract(a_pos.x+u_wind.y*.006+sin(t*.21+sd*6.28)*.025);
     float v=fract(a_pos.y+t*(.005+a_pos.z*.012));
     scr=vec2(u,v)*u_res;size=a_ext.x;col=a_col;
-    alpha=(.16+.3*h1(sd*17.))*smoothstep(0.,.1,v)*smoothstep(1.,.85,v)*clamp((u_tm.y-.5)/3.,0.,1.);
+    alpha=(.16+.3*h1(sd*17.))*smoothstep(0.,.1,v)*smoothstep(1.,.85,v)*clamp((u_tm.x-.3)/2.5,0.,1.);
     idx=88.+floor(sd*7.99);dep=-.999;occ=0.;
   }else{
     float fade=a_ext.w>1.5?a_ext.w-2.:1.;
@@ -434,7 +445,7 @@ function main(){
   function dahlia(f,g,sp){
     const A=nrm([f.ax,f.ay,1]),X=nrm(crs([0,1,0],A)),Y=crs(A,X);
     const r=f.r,rr=r*.84,rz=rr*.8,C=[f.x,f.y,f.z];
-    const N=Math.round(.0047*r*r),thMax=2.2,Am=1-Math.cos(thMax),pw=1.35;
+    const N=Math.round(.0058*r*r),thMax=2.2,Am=1-Math.cos(thMax),pw=1.35;
     const lmin=.35*Math.sqrt(2*Math.PI*Am/N)*r;
     for(let i=0;i<N;i++){
       const q1=R(),q2=R(),q3=R(),q4=R(),q5=R();
@@ -466,6 +477,9 @@ function main(){
           }
         }
       }
+      /* желобок посередине лепестка и пара тонких продольных жилок */
+      for(const b of [0,.42,-.42]){let pm=pt(.14,b)[0];const ac=b?.16:.3;
+        for(let k=1;k<=8;k++){const a=.14+.74*k/8,P=pt(a,b)[0];line(add(pm,C),add(P,C),np,col.map(c=>c*1.12),ac*(1-.5*k/8),g,fl,fl,1);pm=P;}}
       const fsp=sp*1.25,na=Math.max(1,Math.round(L*.8/fsp));
       for(let q=0;q<na;q++){
         const a=.2+.76*(q+.5)/na,hw=hwf(a),G=Gm*(.85+.3*a),arc=2*hw/Math.sin(G)*G;
@@ -478,7 +492,7 @@ function main(){
       }
     }
     if(f.lil){
-      const M=Math.round(r*.14);
+      const M=Math.round(r*.3);
       for(let i=0;i<M;i++){
         const th=Math.sqrt(Math.random())*.3,ph=Math.random()*6.283,st=Math.sin(th),ct=Math.cos(th);
         const n=nrm(comb(X,st*Math.cos(ph)/rr,Y,st*Math.sin(ph)/rr,A,ct/rz));
@@ -652,9 +666,12 @@ function main(){
     if(wide.matches)bw=W*.58;
     else{const top=poemEl.getBoundingClientRect().top;by=Math.min(26,H*.03);bh=Math.max(H*.45,top+18)-by;}
     const ww=BB.x1-BB.x0,hh=BB.y1-BB.y0;
-    k=Math.min(bw/ww,bh/hh)*.97;
-    OX=bx+(bw-ww*k)/2-BB.x0*k;OY=by+(bh-hh*k)*(wide.matches?.42:.7)-BB.y0*k;
-    cellPx=Math.max(4.1,Math.min(7,hh*k/122));SP=cellPx/k;
+    // на телефоне хвост стеблей (правые ~18%) уходит за край, зато головки крупнее
+    const fw=wide.matches?ww:ww*.82;
+    k=Math.min(bw/fw,bh/hh)*.97;
+    OX=bx+(bw-fw*k)/2-BB.x0*k;OY=by+(bh-hh*k)*(wide.matches?.46:.62)-BB.y0*k;
+    // мельче символ — гуще букет; на телефоне нижняя граница выше, чтобы не тормозило
+    cellPx=Math.max(wide.matches?3.3:3.6,Math.min(5.6,hh*k/160));SP=cellPx/k;
     killFBO(scene);killFBO(bA);killFBO(bB);
     scene=mkFBO(cv.width,cv.height,true);
     const bw4=Math.max(1,Math.round(cv.width/4)),bh4=Math.max(1,Math.round(cv.height/4));
